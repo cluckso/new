@@ -1,0 +1,359 @@
+================================================================================
+THE QUIET MACHINE - Unity Setup Instructions
+================================================================================
+Follow these steps IN ORDER after all scripts have been created.
+
+================================================================================
+STEP 0: VERIFY SCRIPTS COMPILED
+================================================================================
+Open Unity. Wait for compilation. If errors appear, check the Console.
+All scripts are in Assets/TheQuietMachine/Scripts/.
+
+================================================================================
+STEP 1: STRIP FPS TEMPLATE FROM MainScene
+================================================================================
+Open Assets/FPS/Scenes/MainScene.unity
+
+A) DELETE these GameObjects from the scene hierarchy:
+   - Player (the entire FPS player prefab)
+   - All Weapon_* instances
+   - All Projectile_* instances
+   - All Pickup_* instances
+
+B) On the GameManager GameObject, KEEP these components:
+   - ActorsManager
+   - AudioManager
+   - EnemyManager
+   - GameFlowManager (already modified to remove cursor code)
+   - EventManager is static, no component needed
+
+C) On the GameHUD / UI objects, DISABLE or REMOVE:
+   - CrosshairManager
+   - AmmoCounter
+   - WeaponHUDManager
+   - JetpackCounter
+   - StanceHUD
+
+D) On enemy prefabs (if keeping any for reference), note they use
+   EnemyController + WeaponController. Our new enemies use
+   MeleeEnemyController instead.
+
+================================================================================
+STEP 2: CREATE SCENES
+================================================================================
+Create 3 new scenes via File > New Scene (Basic URP):
+
+A) 00_Bootstrap
+   - Save to: Assets/TheQuietMachine/Scenes/00_Bootstrap.unity
+   - Add empty GameObject "Bootstrap"
+   - Add component: TheQuietMachine.Core.GameBootstrap
+   - Set persistentSystemsScene = "01_PersistentSystems"
+   - Set firstDungeonScene = "Dungeon_BrokenVault"
+   - Delete the default camera and light
+
+B) 01_PersistentSystems
+   - Save to: Assets/TheQuietMachine/Scenes/01_PersistentSystems.unity
+   - Delete the default camera and light
+   - Create GameObjects:
+
+   1) "GameManager" (empty GO)
+      - Add: ActorsManager
+      - Add: EnemyManager
+      - Add: AudioManager (assign audio mixers if available)
+      - Add: GameFlowManager (configure as needed)
+
+   2) "PersistentManagers" (empty GO)
+      - Add: AlignmentManager
+      - Add: PlayerStats
+      - Add: SaveDataManager
+
+   3) "HitstopEffect" (empty GO)
+      - Add: TheQuietMachine.Combat.HitstopEffect
+
+   4) VRPlayerRig prefab instance (see Step 3)
+
+C) Dungeon_BrokenVault
+   - Save to: Assets/TheQuietMachine/Scenes/Dungeon_BrokenVault.unity
+   - This is where the dungeon layout goes (see Step 6)
+
+D) Build Settings:
+   - File > Build Settings
+   - Add scenes in this order:
+     0: Assets/TheQuietMachine/Scenes/00_Bootstrap
+     1: Assets/TheQuietMachine/Scenes/01_PersistentSystems
+     2: Assets/TheQuietMachine/Scenes/Dungeon_BrokenVault
+
+================================================================================
+STEP 3: BUILD VRPlayerRig PREFAB
+================================================================================
+In the 01_PersistentSystems scene:
+
+A) Create hierarchy:
+   VRPlayerRig (empty GO, position 0,0,0)
+   └── OVRCameraRig (from Meta XR SDK, drag from Prefabs)
+       └── TrackingSpace
+           ├── CenterEyeAnchor (has Camera + AudioListener)
+           ├── LeftHandAnchor
+           │   └── LeftGauntletMount (empty GO)
+           └── RightHandAnchor
+               └── RightGauntletMount (empty GO)
+
+B) On VRPlayerRig root, add components:
+   - CharacterController (height=1.8, center=0,0.9,0, radius=0.3)
+   - Health (MaxHealth=100)
+   - Actor (Affiliation=0)
+   - DominantHandManager (set hand anchors from OVRCameraRig)
+   - VRPlayerRig (assign OVRCameraRig reference)
+   - OverheatSystem
+   - ImplantResonance (set resonanceLayer to a "Resonance" layer)
+   - VRHealthDisplay
+   - VROverheatDisplay
+   - PlayerStats
+   - Tag: "Player"
+
+C) Create GroundCheck:
+   - Add empty child GO at VRPlayerRig, position (0, 0, 0)
+   - Assign to VRPlayerRig.groundCheck field
+
+D) Save as prefab: Assets/TheQuietMachine/Prefabs/VR/VRPlayerRig.prefab
+
+================================================================================
+STEP 4: BUILD ENERGY BLADE PREFAB
+================================================================================
+On the primary hand's GauntletMount (e.g., RightGauntletMount):
+
+A) Create hierarchy:
+   EnergyBlade (empty GO)
+   ├── BladeMesh (Cube, scale 0.04 x 0.04 x 0.8, position 0,0,0.5)
+   │   - Material: Create URP/Unlit with emission, save as EnergyBlade_Mat
+   │   - Remove BoxCollider from this cube
+   ├── BladeCollider (empty GO)
+   │   - BoxCollider (isTrigger=true, size matching blade mesh)
+   │   - BladeHitDetector component
+   │   - Rigidbody (isKinematic=true)
+   └── BladeTrail (empty GO)
+       - TrailRenderer (time=0.15, width curve 0.04->0, material from Drakkar trails)
+       OR use DrakkarTrail component from Assets/Drakkar/
+
+B) On EnergyBlade root, add:
+   - EnergyBladeController
+   - Assign: bladeMesh, bladeCollider, bladeTrail references
+   - Assign: bladeRenderer = BladeMesh's Renderer
+   - Optional: assign energyGlow from Bullet FX Pack energy prefab
+
+C) VFX Integration:
+   - Hit Effect: Use prefab from Assets/Free Slash VFX/Prefabs/ (any impact variant)
+   - Assign to BladeHitDetector.hitEffectPrefab
+
+D) Save as part of VRPlayerRig prefab.
+
+================================================================================
+STEP 5: BUILD ENEMY PREFABS
+================================================================================
+
+--- DormantFrame.prefab ---
+
+A) Create hierarchy:
+   DormantFrame (empty GO)
+   ├── Model (Capsule, scale 1,1.5,1 for body)
+   │   ├── LeftArm (Cube, scale 0.2,0.8,0.2)
+   │   ├── RightArm (Cube, scale 0.2,0.8,0.2)
+   │   └── ChestCore (Sphere, scale 0.3,0.3,0.3, emissive material)
+   ├── MeleeHitPoint (empty GO, position 0,1,1.2)
+   └── DetectionSource (empty GO at eye level)
+
+B) Components on root:
+   - NavMeshAgent (speed=3, angular=120, acceleration=8, stopping=2)
+   - Health (MaxHealth=50)
+   - Actor (Affiliation=1)
+   - MeleeEnemyController (MeleeAttackRange=2.5, MeleeDamage=15, AttackCooldown=1.5)
+   - DormantFrameAI (assign MeleeHitPoint, create placeholder Animator Controller)
+   - NavigationModule (MoveSpeed=3, AngularSpeed=120, Acceleration=8)
+
+C) On DetectionSource child:
+   - DetectionModule (DetectionRange=15, AttackRange=2.5)
+
+D) On ChestCore:
+   - Damageable (DamageMultiplier=2.5)
+   - WeakPoint (assign Renderer)
+   - SphereCollider (isTrigger=false)
+
+E) Animator Controller (create in Assets/TheQuietMachine/):
+   - States: Idle, Walk, Attack, Damaged, Dead
+   - Parameters: MoveSpeed (float), Attack (trigger), AttackType (int),
+                 Alerted (bool), OnDamaged (trigger), Dead (trigger)
+   - Transitions: Idle->Walk on MoveSpeed>0.1, Walk->Idle on MoveSpeed<0.1
+   - Attack trigger -> Attack state (add Animation Event calling OnMeleeHitFrame
+     and OnAttackFinished)
+
+F) Save as: Assets/TheQuietMachine/Prefabs/Enemies/DormantFrame.prefab
+
+--- FracturedFrame.prefab ---
+   - Duplicate DormantFrame
+   - Health.MaxHealth = 75
+   - MeleeEnemyController.AttackCooldown = 1.0
+   - Change body material color slightly
+   - Save as: Assets/TheQuietMachine/Prefabs/Enemies/FracturedFrame.prefab
+
+--- HollowSentinel.prefab ---
+
+A) Create hierarchy (same as DormantFrame but larger):
+   HollowSentinel (empty GO)
+   ├── Model (Capsule, scale 1.5,2,1.5)
+   │   ├── Arms (larger cubes)
+   │   └── ChestCore (larger sphere, emissive)
+   ├── MeleeHitPoint (empty GO)
+   ├── VfxSpawnPoint (empty GO at feet level)
+   └── DetectionSource (empty GO)
+
+B) Components on root:
+   - NavMeshAgent (speed=4, angular=150, acceleration=10, stopping=2.5)
+   - Health (MaxHealth=300)
+   - Actor (Affiliation=1)
+   - MeleeEnemyController (MeleeAttackRange=3, MeleeDamage=20, AttackCooldown=2)
+   - HollowSentinelAI (configure all fields)
+   - BossPhaseManager
+   - NavigationModule (MoveSpeed=4, AngularSpeed=150, Acceleration=10)
+
+C) On DetectionSource:
+   - DetectionModule (DetectionRange=20, AttackRange=3)
+
+D) On ChestCore:
+   - Damageable (DamageMultiplier=2.5)
+   - WeakPoint (startExposed=false)
+
+E) Animator Controller for boss:
+   - Same parameters as DormantFrame plus: Phase2 (bool), Exposed (bool)
+   - AttackType: 0=SlashCombo, 1=Thrust, 2=Shockwave, 3=ArcBurst, 4=Dash
+   - Animation Events: OnSlashHitFrame, OnThrustHitFrame, OnShockwaveHitFrame,
+     OnArcBurstHitFrame, OnDashFrame, OnAttackFinished, OnShockwaveFinished
+
+F) VFX:
+   - shockwaveVfx: Use Free Slash VFX ground impact prefab
+   - arcBurstVfx: Use Bullet FX energy prefab
+
+G) World-space boss health bar:
+   - Add child Canvas (World Space, 2m wide, 0.3m tall)
+   - Add Image (fill type=Horizontal)
+   - Add BossHealthBar component, assign references
+
+H) Save as: Assets/TheQuietMachine/Prefabs/Enemies/HollowSentinel.prefab
+
+================================================================================
+STEP 6: BUILD DUNGEON LAYOUT (Dungeon_BrokenVault scene)
+================================================================================
+Open Dungeon_BrokenVault scene. Use ProBuilder for all geometry.
+
+A) Create Layer "Resonance" in Project Settings > Tags and Layers
+
+B) Room 1 - Entrance (8m x 8m x 4m tall):
+   - ProBuilder box for floor, walls, ceiling
+   - Place 1x DormantFrame prefab
+   - Add spawn point (empty GO tagged "PlayerSpawn")
+   - Add DungeonRoom component
+   - Add DoorTrigger to passage to Room 2
+
+C) Room 2 - Collapsed Hall (12m x 6m, L-shaped):
+   - ProBuilder L-shaped room
+   - Place 2x DormantFrame prefabs
+   - Add rubble props (scaled cubes)
+   - Add DoorTrigger to Room 3
+
+D) Room 3 - Vault Antechamber (10m x 10m):
+   - ProBuilder box room
+   - Add PuzzleNode (sphere with emissive material, Layer=Resonance)
+   - Add BoxCollider trigger on PuzzleNode
+   - No enemies
+   - Add DoorTrigger to Room 4
+
+E) Room 4 - Containment Corridor (15m x 4m x 3m):
+   - Narrow ProBuilder corridor
+   - Place 1x FracturedFrame prefab
+   - Add DoorTrigger to Room 5
+
+F) Room 5 - Core Chamber (circular, ~15m radius):
+   - ProBuilder cylinder or octagonal room
+   - Place 3x destructible pillars:
+     Each pillar = Cube (1.5m x 3m x 1.5m) with:
+     - Health (MaxHealth=20)
+     - Destructable (from FPS template)
+     - Damageable
+   - Place 1x HollowSentinel prefab (initially disabled)
+   - Add BoxCollider trigger that enables boss on player entry
+
+G) Connect all rooms with door passages
+
+================================================================================
+STEP 7: NAVMESH SETUP
+================================================================================
+A) Select all floor geometry in the dungeon scene
+B) Add NavMeshSurface component to a root "NavMesh" GO
+C) Set Agent Type to Humanoid
+D) Click "Bake"
+E) Verify all enemies have NavMeshAgent and can path between rooms
+
+================================================================================
+STEP 8: BUILD SETTINGS & TESTING
+================================================================================
+A) File > Build Settings:
+   - Platform: Android (for Quest)
+   - Scenes: 00_Bootstrap (index 0), 01_PersistentSystems (1),
+             Dungeon_BrokenVault (2)
+
+B) Player Settings:
+   - XR Plug-in Management > Enable Oculus
+   - Set Color Space to Linear
+   - Set Graphics API to Vulkan (remove OpenGLES)
+
+C) Test Flow:
+   1. Play from 00_Bootstrap
+   2. PersistentSystems loads (GameManager, VRPlayerRig)
+   3. Dungeon loads
+   4. Player spawns, can move with thumbstick
+   5. Trigger held = blade appears
+   6. Fight DormantFrames in rooms 1-2
+   7. Approach PuzzleNode in room 3 (haptic + hum)
+   8. Fight FracturedFrame in room 4
+   9. Enter room 5 = boss activates
+   10. Defeat Hollow Sentinel
+   11. Whisper audio plays, haptic pulse
+   12. DungeonCompleteEvent fires
+
+================================================================================
+ANIMATOR CONTROLLERS
+================================================================================
+You need to create 2 Animator Controllers in Unity:
+
+1) Assets/TheQuietMachine/Animators/DormantFrame.controller
+   Parameters: MoveSpeed(float), Attack(trigger), AttackType(int),
+              Alerted(bool), OnDamaged(trigger), Dead(trigger)
+
+   For now with placeholder anims, create:
+   - Empty states: Idle (default), Walk, OverheadSlam, HorizontalSlash, Damaged, Dead
+   - Idle->Walk: MoveSpeed > 0.1
+   - Walk->Idle: MoveSpeed < 0.1
+   - Any State->OverheadSlam: Attack trigger AND AttackType==0
+   - Any State->HorizontalSlash: Attack trigger AND AttackType==1
+   - OverheadSlam->Idle: (has exit time)
+   - HorizontalSlash->Idle: (has exit time)
+   - Any State->Damaged: OnDamaged trigger
+   - Any State->Dead: Dead trigger
+
+   Add Animation Events on attack clips:
+   - At 50% of OverheadSlam: call OnMeleeHitFrame()
+   - At end of OverheadSlam: call OnAttackFinished()
+   - At 50% of HorizontalSlash: call OnMeleeHitFrame()
+   - At end of HorizontalSlash: call OnAttackFinished()
+
+2) Assets/TheQuietMachine/Animators/HollowSentinel.controller
+   Parameters: MoveSpeed(float), Attack(trigger), AttackType(int),
+              Phase2(bool), Exposed(bool), Dead(trigger)
+
+   States: Idle, Walk, SlashCombo, Thrust, Shockwave, ArcBurst, Dash, Exposed, Dead
+   
+   Transitions similar to DormantFrame but with 5 attack types:
+   - AttackType 0 = SlashCombo (event: OnSlashHitFrame x3, OnAttackFinished)
+   - AttackType 1 = Thrust (event: OnThrustHitFrame, OnAttackFinished)
+   - AttackType 2 = Shockwave (event: OnShockwaveHitFrame, OnShockwaveFinished)
+   - AttackType 3 = ArcBurst (event: OnArcBurstHitFrame, OnAttackFinished)
+   - AttackType 4 = Dash (event: OnDashFrame, OnAttackFinished)

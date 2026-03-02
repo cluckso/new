@@ -1,0 +1,454 @@
+================================================================================
+THE QUIET MACHINE - CAMPAIGN CONTENT PACK: SEVEN DUNGEONS
+================================================================================
+Theme: Nature magic and ancient-yet-renewed technology are fighting for control.
+Tone: Ruined techno-temples being reclaimed by living ecosystems.
+Scope: 7 complete dungeons with maps, puzzles, enemies, and bosses.
+
+Use this as a production blueprint for building scenes in Unity.
+
+================================================================================
+GLOBAL FACTION CONFLICT
+================================================================================
+The Verdant Accord (nature magic) seeks to regrow the world through adaptive
+mycelium, root networks, and storm rites. The Foundry Remnant (ancient tech)
+reactivates old machine cores to enforce order through automated guardians.
+
+The player is caught in the middle and can route power to either side in each
+dungeon, changing ambient hazards and boss behavior.
+
+--------------------------------------------------------------------------------
+COMMON ENEMY FAMILIES (reuse and reskin as needed)
+--------------------------------------------------------------------------------
+1) DormantFrame (basic melee automaton)
+2) FracturedFrame (faster melee automaton)
+3) Vinebound Frame (DormantFrame variant with poison-on-hit)
+4) Spore Acolyte (ranged caster, slow projectile clouds)
+5) Briar Striker (dash melee beast)
+6) Moss Turret (stationary projectile pod)
+7) Root Colossus (slow elite bruiser)
+8) Arc-Scribe Drone (flying support unit, buffs nearby machines)
+9) Pollinator Wisp (flying harassment unit, blinds briefly)
+
+================================================================================
+DUNGEON 01: THORNWAKE INTAKE
+================================================================================
+Narrative Goal:
+Restore the valley water intake without letting either faction lock full control.
+
+Scene Name:
+Dungeon_ThornwakeIntake
+
+FULL MAP (north is up)
+
+        [R3 Pump Gallery]---[R4 Flood Lattice]
+              |                    |
+[E1 Entry]--[R1 Intake Gate]--[R2 Split Channel]--[R5 Seed Sluice]
+                               |                      |
+                           [P1 Control Niche]---[B1 Warden Basin]
+
+Room Key:
+- E1 Entry Vestibule (safe intro + lore mural)
+- R1 Intake Gate (first wave fight)
+- R2 Split Channel (hub room, two locked exits)
+- R3 Pump Gallery (machine-side route)
+- R4 Flood Lattice (traversal hazard: rising water plates)
+- P1 Control Niche (nature-side route + puzzle chain)
+- R5 Seed Sluice (mixed faction ambush)
+- B1 Warden Basin (boss arena)
+
+Mini Puzzles (3):
+1) Valve-and-Vine Sync
+   - Rotate 3 pipe valves while activating matching vine sigils.
+   - Wrong order floods room with shockwater for 10 seconds.
+2) Root Bridge Growth
+   - Trigger sunlight shutters in sequence to grow a traversable root bridge.
+   - Missed timing regresses one bridge segment.
+3) Binary Reed Chimes
+   - Strike hanging reed chimes in 0/1 pattern shown on old monitor glyphs.
+   - Solves optional cache door with healing resource.
+
+Enemy Encounters:
+- R1: 3 DormantFrames, 1 Moss Turret
+- R3: 2 FracturedFrames, 2 Arc-Scribe Drones
+- R4: 2 Vinebound Frames, 1 Briar Striker
+- R5: 1 Root Colossus, 2 Spore Acolytes, 2 DormantFrames
+
+Boss:
+Name: Briar-Engine Warden
+Arena: Circular basin with 4 flood vents
+Phases:
+- Phase 1 (100-70%): Alternates slam cone and seed mines.
+- Phase 2 (70-35%): Activates 2 vents; standing water conducts arc pulses.
+- Phase 3 (35-0%): Exposes chest core only after each failed charge attack.
+Victory Reward:
+- Intake Sigil, unlocks downstream access and +1 max healing charge.
+
+================================================================================
+DUNGEON 02: MYCELIC TRANSITWORKS
+================================================================================
+Narrative Goal:
+Traverse abandoned mag-rail tunnels overtaken by sentient fungus.
+
+Scene Name:
+Dungeon_MycelicTransitworks
+
+FULL MAP
+
+ [E2 Station Mouth]--[R1 Ticket Vault]--[R2 Spore Junction]--[R3 Rail Spine]
+                           |                   |                  |
+                       [P1 Switch Loft]    [R4 Cargo Bay]----[R5 Signal Nest]
+                                               |                  |
+                                           [P2 Myco Lab]------[B2 Terminus Core]
+
+Room Key:
+- E2 Station Mouth
+- R1 Ticket Vault
+- R2 Spore Junction (hub)
+- R3 Rail Spine (moving platform combat)
+- R4 Cargo Bay (crate maze)
+- R5 Signal Nest (high ground snipers)
+- P1 Switch Loft (routing puzzle)
+- P2 Myco Lab (alchemy puzzle)
+- B2 Terminus Core (boss)
+
+Mini Puzzles (3):
+1) Rail Routing Matrix
+   - Set 4 rail switches so current reaches the blue terminus.
+   - Incorrect path spawns a defensive drone wave.
+2) Spore Pressure Balancing
+   - Equalize pressure in three fungal canisters (target values on wall panel).
+   - Overpressure causes temporary vision haze.
+3) Echo Platform Timing
+   - Step on resonance pads only when passing train hum hits low note.
+   - Each mistake reactivates one laser lane.
+
+Enemy Encounters:
+- R1: 4 DormantFrames
+- R2: 2 Spore Acolytes, 2 Vinebound Frames
+- R3: 3 FracturedFrames, 2 Arc-Scribe Drones
+- R4: 1 Root Colossus, 3 Pollinator Wisps
+- R5: 2 Moss Turrets, 2 Spore Acolytes, 2 Briar Strikers
+
+Boss:
+Name: Myco-Compiler, The Last Conductor
+Arena: Long oval rail pit with rotating cover walls
+Phases:
+- Phase 1: Summons spore clones while firing rail lances.
+- Phase 2: Jumps tracks and electrifies one lane at a time.
+- Phase 3: Shielded by fungal shell; break 3 shell nodes to expose core.
+Victory Reward:
+- Transit Keystone, enables rapid travel node in campaign hub.
+
+================================================================================
+DUNGEON 03: SUNSPOKE ARBORETUM REACTOR
+================================================================================
+Narrative Goal:
+Stabilize a solar reactor now feeding an overgrown sacred grove.
+
+Scene Name:
+Dungeon_SunspokeArboretum
+
+FULL MAP
+
+               [R3 Prism Walk]---[P2 Canopy Mirrors]
+                     |                 |
+[E3 Gate Court]--[R1 Helio Hall]--[R2 Reactor Nave]--[R4 Photosynth Vault]
+                     |                 |                    |
+               [P1 Seed Dial]------[R5 Root Catwalk]---[B3 Zenith Heart]
+
+Room Key:
+- E3 Gate Court
+- R1 Helio Hall
+- R2 Reactor Nave (hub)
+- R3 Prism Walk
+- R4 Photosynth Vault
+- R5 Root Catwalk
+- P1 Seed Dial Chamber
+- P2 Canopy Mirrors
+- B3 Zenith Heart
+
+Mini Puzzles (3):
+1) Mirror Relay
+   - Rotate 5 mirrors to guide sunlight through two crystal gates.
+   - Wrong reflection overheats floor tiles.
+2) Chlorophyll Frequency Dial
+   - Match three plant-tone frequencies with reactor hum.
+   - Wrong tones spawn blinding pollen bursts.
+3) Twin-Path Pollination
+   - Activate two distant pollen pumps within 12 seconds.
+   - Encourages route mastery and mobility.
+
+Enemy Encounters:
+- R1: 2 Vinebound Frames, 2 Spore Acolytes
+- R2: 2 FracturedFrames, 1 Arc-Scribe Drone, 1 Moss Turret
+- R3: 3 Pollinator Wisps, 2 Briar Strikers
+- R4: 1 Root Colossus, 2 Spore Acolytes
+- R5: 3 FracturedFrames, 2 Vinebound Frames
+
+Boss:
+Name: Helio-Dryad Executor
+Arena: Multi-tier circular reactor with rotating sun petals
+Phases:
+- Phase 1: Beam sweeps and thorn javelins.
+- Phase 2: Petals rotate, creating moving safe zones.
+- Phase 3: Splits into light avatar + root body; damage both within 8 seconds.
+Victory Reward:
+- Sunspoke Lens, unlocks high-energy doors and critical hit window buff.
+
+================================================================================
+DUNGEON 04: TEMPEST CANOPY ARRAY
+================================================================================
+Narrative Goal:
+Climb weather-control towers where druidic rites hijacked storm machinery.
+
+Scene Name:
+Dungeon_TempestCanopy
+
+FULL MAP
+
+        [R3 Wind Bridge]----[R4 Coil Annex]----[R5 Upper Turbine]
+              |                   |                    |
+[E4 Cloud Dock]--[R1 Ground Relay]--[R2 Storm Lift]--[P2 Lightning Choir]
+                      |                                  |
+                  [P1 Rune Kites]-------------------[B4 Eye of the Gale]
+
+Room Key:
+- E4 Cloud Dock
+- R1 Ground Relay
+- R2 Storm Lift
+- R3 Wind Bridge
+- R4 Coil Annex
+- R5 Upper Turbine
+- P1 Rune Kites
+- P2 Lightning Choir
+- B4 Eye of the Gale
+
+Mini Puzzles (3):
+1) Rune Kite Alignment
+   - Re-anchor 4 floating kites to matching polarity pylons.
+   - Wrong polarity causes knockback gusts.
+2) Thunder Chord Sequence
+   - Strike resonant rods in lightning rhythm (visual cue from sky flashes).
+   - Errors call down localized shock circles.
+3) Turbine Brake Timing
+   - Pull 3 brake levers while turbine speed indicator is in green range.
+   - Failure spawns extra wave and locks side loot room.
+
+Enemy Encounters:
+- R1: 4 DormantFrames, 1 Arc-Scribe Drone
+- R2: 2 FracturedFrames, 2 Pollinator Wisps
+- R3: 2 Briar Strikers, 2 Moss Turrets
+- R4: 3 Vinebound Frames, 1 Spore Acolyte
+- R5: 1 Root Colossus, 2 Arc-Scribe Drones, 2 FracturedFrames
+
+Boss:
+Name: Cyclone Shepherd Aerius
+Arena: Floating ring with four storm pylons
+Phases:
+- Phase 1: Wind lances and dive strikes.
+- Phase 2: Activates pylons; each pylon adds a hazard modifier.
+- Phase 3: Eye-of-storm collapse; tight arena, heavy knockback combos.
+Victory Reward:
+- Gale Seal, grants one mid-air dodge refresh per encounter.
+
+================================================================================
+DUNGEON 05: IRONROOT RESERVOIR
+================================================================================
+Narrative Goal:
+Descend into flooded roots wrapped around a pre-collapse coolant reservoir.
+
+Scene Name:
+Dungeon_IronrootReservoir
+
+FULL MAP
+
+ [E5 Spillway]--[R1 Pump Atrium]--[R2 Flood Locks]--[R3 Drowned Archive]
+                      |                |                  |
+                  [P1 Valve Tree]  [R4 Sluice Tunnels] [P2 Memory Reeds]
+                                        |                  |
+                                    [R5 Deep Intake]---[B5 Abyss Chamber]
+
+Room Key:
+- E5 Spillway
+- R1 Pump Atrium
+- R2 Flood Locks
+- R3 Drowned Archive
+- R4 Sluice Tunnels
+- R5 Deep Intake
+- P1 Valve Tree
+- P2 Memory Reeds
+- B5 Abyss Chamber
+
+Mini Puzzles (3):
+1) Valve Tree Topology
+   - Rotate branch valves so water reaches three marked roots.
+   - Each wrong turn raises enemy-infested water by one level.
+2) Pressure Plate Buoyancy
+   - Place weighted crates on submerged plates while treading currents.
+   - Wrong distribution triggers rotating saw gates.
+3) Memory Reed Playback
+   - Replay a 5-note audio log to reveal hidden bulkhead code.
+   - Partial success gives hint, full success unlocks relic chest.
+
+Enemy Encounters:
+- R1: 3 Vinebound Frames, 2 Spore Acolytes
+- R2: 2 FracturedFrames, 2 Moss Turrets
+- R3: 3 Pollinator Wisps, 1 Arc-Scribe Drone
+- R4: 2 Briar Strikers, 2 DormantFrames, 1 Moss Turret
+- R5: 2 Root Colossi, 2 Spore Acolytes
+
+Boss:
+Name: Tidemind Leviathan
+Arena: Semi-flooded bowl with rising/lowering tide cycle
+Phases:
+- Phase 1: Tail sweeps, tidal geysers.
+- Phase 2: Submerges and ambushes from marked whirlpool zones.
+- Phase 3: Exposes cranial core only when forced into low-tide state.
+Victory Reward:
+- Reservoir Core, permanently reduces environmental damage by 20%.
+
+================================================================================
+DUNGEON 06: LUNAR SEED FORGE
+================================================================================
+Narrative Goal:
+Enter a moonlit foundry where machine seeds are being grafted with wild souls.
+
+Scene Name:
+Dungeon_LunarSeedForge
+
+FULL MAP
+
+            [R3 Forge Balcony]----[P2 Grav Bloom]
+                  |                     |
+[E6 Crater Gate]--[R1 Ore Nursery]--[R2 Seed Crucible]--[R4 Alloy Grove]
+                     |                  |                     |
+                 [P1 Moon Dial]-----[R5 Null Kiln]------[B6 Eclipse Vat]
+
+Room Key:
+- E6 Crater Gate
+- R1 Ore Nursery
+- R2 Seed Crucible (hub)
+- R3 Forge Balcony
+- R4 Alloy Grove
+- R5 Null Kiln
+- P1 Moon Dial
+- P2 Grav Bloom
+- B6 Eclipse Vat
+
+Mini Puzzles (3):
+1) Moon Dial Calibration
+   - Rotate 4 lunar discs to match current sky phase.
+   - Wrong alignment adds gravity drag debuff for 20 seconds.
+2) Seed-Pattern Imprint
+   - Trace glyph routes without crossing lines (nonogram-style panel).
+   - Mistakes spawn seed constructs.
+3) Gravity Bloom
+   - Flip gravity in three chambers to route rolling core into socket.
+   - Efficient solution grants optional shortcut.
+
+Enemy Encounters:
+- R1: 2 DormantFrames, 2 Vinebound Frames, 1 Arc-Scribe Drone
+- R2: 2 FracturedFrames, 2 Spore Acolytes
+- R3: 3 Pollinator Wisps, 2 Moss Turrets
+- R4: 2 Briar Strikers, 2 Root Colossi
+- R5: 3 FracturedFrames, 1 Root Colossus, 1 Arc-Scribe Drone
+
+Boss:
+Name: Pale Germinator Khepra
+Arena: Hex vat chamber with six seed pylons
+Phases:
+- Phase 1: Projectile blooms and stomps.
+- Phase 2: Infects pylons; cleanse with blade strikes to prevent healing.
+- Phase 3: Lunar blackout, teleports between shadow pools.
+Victory Reward:
+- Eclipse Kernel, unlocks charged blade attack modifier.
+
+================================================================================
+DUNGEON 07: WORLDHEART CONVERGENCE
+================================================================================
+Narrative Goal:
+Resolve the conflict at the planetary nexus where root magic and machine logic
+attempt to overwrite each other permanently.
+
+Scene Name:
+Dungeon_WorldheartConvergence
+
+FULL MAP
+
+ [E7 Threshold]--[R1 Dual Basilica]--[R2 Logic Grove]--[R3 Conduit Crown]
+                      |                  |                  |
+                   [P1 Alignment]---[R4 Root Engine]---[P2 Truth Lattice]
+                                         |                  |
+                                     [R5 Heart Antechamber]-[B7 Nexus Core]
+
+Room Key:
+- E7 Threshold
+- R1 Dual Basilica
+- R2 Logic Grove
+- R3 Conduit Crown
+- R4 Root Engine
+- R5 Heart Antechamber
+- P1 Alignment Tribunal
+- P2 Truth Lattice
+- B7 Nexus Core
+
+Mini Puzzles (4):
+1) Faction Alignment Tribunal
+   - Choose nature or machine conduit at 3 shrines; mixed choices alter boss.
+   - No fail state, but major encounter variance.
+2) Truth Lattice Decryption
+   - Decode shifting sigils by matching old binary with druidic runes.
+   - Incorrect attempts spawn elite add wave.
+3) Split-Core Synchronization
+   - Activate two opposite core nodes within 7 seconds (repeat 3 cycles).
+   - Missed cycle overloads arena with rotating lasers and thorn walls.
+4) Final Resonance Pattern
+   - Multi-step memory pattern combining all prior dungeon puzzle motifs.
+   - Success weakens boss opening shield by 30%.
+
+Enemy Encounters:
+- R1: 2 Root Colossi, 2 Arc-Scribe Drones
+- R2: 3 Vinebound Frames, 3 Pollinator Wisps
+- R3: 4 FracturedFrames, 2 Moss Turrets
+- R4: 2 Briar Strikers, 2 Spore Acolytes, 1 Root Colossus
+- R5: 3 FracturedFrames, 2 Arc-Scribe Drones, 2 Spore Acolytes
+
+Boss:
+Name: Aethermoss Prime, Sovereign of the Split Epoch
+Arena: Expanding/contracting tri-ring platform over energy abyss
+Phases:
+- Phase 1 (100-75%): Machine stance, precise beam grids and drone summons.
+- Phase 2 (75-45%): Nature stance, root eruptions and pollen storms.
+- Phase 3 (45-15%): Hybrid stance, alternating stance every 20 seconds.
+- Final Stand (15-0%): Locks arena; player must break 3 stance anchors in
+  chosen order to determine ending alignment.
+Ending Hooks:
+- Nature-aligned win: world regrowth, unstable but alive.
+- Machine-aligned win: stable infrastructure, reduced biodiversity.
+- Balanced win: fragile coexistence, unlocks NG+ challenge route.
+Victory Reward:
+- Worldheart Sigil and campaign completion.
+
+================================================================================
+CAMPAIGN PACING SUMMARY
+================================================================================
+Dungeon 1: Intro systems and basic faction hazards
+Dungeon 2: Routing puzzles and moving-platform combat
+Dungeon 3: Light manipulation and dual-target boss damage checks
+Dungeon 4: Verticality, knockback management, storm timing
+Dungeon 5: Flooded spaces, pressure control, ambush awareness
+Dungeon 6: Gravity/mobility puzzles and elite density increase
+Dungeon 7: Mastery gauntlet and branching end-state resolution
+
+================================================================================
+IMPLEMENTATION NOTES FOR THIS REPO
+================================================================================
+- This pack is content-first and compatible with current TheQuietMachine scripts.
+- Existing AI scripts can drive baseline archetypes, with prefab variants for
+  visuals/stats/status effects.
+- Build each dungeon as a separate scene and wire progression with SceneLoader,
+  SaveData.LastScene, and mission events.
+- Reuse PuzzleNode as a base interaction point; compose specialized puzzle
+  behaviors with additional trigger/controller scripts per puzzle type.
+

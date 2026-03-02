@@ -3,6 +3,10 @@ THE QUIET MACHINE - Unity Setup Instructions
 ================================================================================
 Follow these steps IN ORDER after all scripts have been created.
 
+For full campaign expansion content (7 complete dungeons with maps, puzzles,
+enemy rosters, and bosses), use:
+Assets/TheQuietMachine/CAMPAIGN_7_DUNGEONS.txt
+
 ================================================================================
 STEP 0: VERIFY SCRIPTS COMPILED
 ================================================================================
